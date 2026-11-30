@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Meu Editor LaTeX</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: system-ui, sans-serif; height: 100vh; display: flex; flex-direction: column; background: #1e1e1e; color: #ddd; }
+  header { display: flex; gap: .6rem; align-items: center; padding: .5rem 1rem; background: #111; }
+  header b { margin-right: auto; }
+  button, select { background: #333; color: #ddd; border: 1px solid #555; border-radius: 4px; padding: .3rem .7rem; cursor: pointer; }
+  #status { font-size: .85rem; min-width: 110px; }
+  main { flex: 1; display: flex; min-height: 0; }
+  #left { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .CodeMirror { flex: 1; height: auto; font-size: 14px; }
+  #erro { max-height: 30%; overflow: auto; background: #3a1414; color: #f99; font: 12px monospace; white-space: pre-wrap; padding: .5rem; display: none; }
+  iframe { flex: 1; border: 0; background: #555; }
+</style>
+</head>
+<body>
+<header>
+  <b>📄 Meu Editor LaTeX</b>
+  <span id="status"></span>
+  <label><input type="checkbox" id="auto" checked> Auto</label>
+  <select id="engine"><option>pdflatex</option><option>xelatex</option><option>lualatex</option></select>
+  <button id="compilar">Compilar (Ctrl+S)</button>
+  <button id="baixarTex">Baixar .tex</button>
+  <a id="baixarPdf" download="documento.pdf"><button>Baixar PDF</button></a>
+</header>
+<main>
+  <div id="left"><textarea id="src"></textarea><div id="erro"></div></div>
+  <iframe id="pdf"></iframe>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/stex/stex.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const modelo = '\\documentclass{article}\n\\usepackage[utf8]{inputenc}\n\\begin{document}\nOlá, mundo!\n\\end{document}\n';
+const ed = CodeMirror.fromTextArea($('src'), { mode: 'stex', theme: 'material-darker', lineNumbers: true, lineWrapping: true });
+let timer, ultimoPdf;
+
+async function compilar() {
+  $('status').textContent = '⏳ Compilando...';
+  const r = await fetch('/compile?engine=' + $('engine').value, { method: 'POST', body: ed.getValue() });
+  if (r.ok) {
+    if (ultimoPdf) URL.revokeObjectURL(ultimoPdf);
+    ultimoPdf = URL.createObjectURL(await r.blob());
+    $('pdf').src = ultimoPdf;
+    $('baixarPdf').href = ultimoPdf;
+    $('erro').style.display = 'none';
+    $('status').textContent = '✅ OK';
+  } else {
+    $('erro').textContent = await r.text();
+    $('erro').style.display = 'block';
+    $('status').textContent = '❌ Erro';
+  }
+}
+
+ed.on('change', () => { if ($('auto').checked) { clearTimeout(timer); timer = setTimeout(compilar, 1500); } });
+$('compilar').onclick = compilar;
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); compilar(); } });
+$('baixarTex').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ed.getValue()], { type: 'text/plain' }));
+  a.download = 'documento.tex';
+  a.click();
+};
+
+fetch('/doc').then(r => r.text()).then(t => { ed.setValue(t || modelo); compilar(); });
+</script>
+</body>
+</html>

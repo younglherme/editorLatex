@@ -1,0 +1,155 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[portuguese]{babel}
+
+\usepackage{geometry}
+\usepackage{parskip}
+\setlength{\parskip}{0.15em}
+\renewcommand{\arraystretch}{0.85}
+
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{array}
+\usepackage{tabularx}
+
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{xurl}
+
+\geometry{top=0.7cm, bottom=0.7cm, left=1.4cm, right=1.4cm}
+\setcounter{secnumdepth}{0}
+\setlist[itemize]{
+    leftmargin=0.75em,
+    itemsep=0em,
+    topsep=0.1em,
+    parsep=0em,
+    partopsep=0em
+}
+
+\pagestyle{empty}
+
+\hypersetup{
+    pdftitle={CV Guilherme Luiz da Silva - Salesforce},
+    pdfauthor={Guilherme Luiz da Silva},
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=black,
+    citecolor=black,
+    bookmarksdepth=2
+}
+
+\titleformat{\section}
+{\large\bfseries}
+{}
+{0em}
+{}
+[\titlerule]
+\titlespacing*{\section}{0pt}{0.15em}{0.1em}
+\titleformat{\subsection}
+{\normalsize\bfseries}
+{}
+{0em}
+{}
+\titlespacing*{\subsection}{0pt}{0.1em}{0.05em}
+
+\newcounter{cventry}
+\newcommand{\cventry}[4]{%
+    \refstepcounter{cventry}%
+    \phantomsection%
+    \pdfbookmark[2]{#1}{cventry-\thecventry}%
+    \noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedleft\arraybackslash}X@{}}
+    \textbf{#1} & #2 \\
+    \textit{#3} & \textit{#4} \\
+    \end{tabularx}
+}
+
+\begin{document}
+
+% --- CABEÇALHO ---
+\begin{center}
+    {\LARGE \textbf{Guilherme Luiz da Silva}}
+    \\ [0.05cm]
+    {\large Administrador e Desenvolvedor Salesforce}
+    \\ [0.1cm]
+    Petrópolis, RJ (remoto)
+    {\textbullet}
+    \href{mailto:gluizdasilvadev@gmail.com}{gluizdasilvadev@gmail.com}
+    {\textbullet}
+    (24) 99314-5766
+    \\
+    \href{https://linkedin.com/in/guilhermesilva-dev/}{linkedin.com/in/guilhermesilva-dev}
+    {\textbullet}
+    \href{https://github.com/younglherme}{github.com/younglherme}
+    {\textbullet}
+    \href{https://www.salesforce.com/trailblazer/gluizdasilvadev}{salesforce.com/trailblazer/gluizdasilvadev}
+\end{center}
+
+% --- RESUMO ---
+\section{Resumo}
+Profissional de TI com formação superior em Tecnologia da Informação (FAETERJ), 5 anos de suporte técnico com investigação de incidentes e análise de causa raiz, e experiência em desenvolvimento backend com Java e APIs REST. Atuo no ecossistema Salesforce com projetos práticos de administração e desenvolvimento: modelagem de dados, segurança, Flows, Apex, Visualforce, Lightning App Builder, relatórios e dashboards, com objetos de vendas (Lead, Opportunity) e atendimento (Case). Concluí a Residência em CRM Low-Code (PUC-Rio) e estudo para as certificações Salesforce Administrator e Platform Developer I.
+
+% --- PROJETOS SALESFORCE ---
+\section{Projetos Salesforce}
+
+    \cventry{CRM para Agência de Turismo e Viagens}{Projeto em equipe}{Apex, Flow, Visualforce, Lightning}{2026}
+        \begin{itemize}
+            \item Implantação de CRM em 7 sprints (Kanban) para substituir o controle em planilhas de uma empresa fictícia, com dois apps integrados: \textbf{CRM Comercial} (Lead, Opportunity) e \textbf{Atendimento ao Cliente} (Case).
+            \item Modelagem com objetos customizados e relacionamentos Master-Detail e Lookup; modelo de segurança com Profiles, Permission Sets, Roles e Sharing Rules.
+            \item \textbf{Automações:} Record-Triggered Flows (confirmação de reserva, notificação de Case) e Scheduled Flow (lembrete D-3).
+            \item \textbf{Apex:} trigger com padrão handler e classes de serviço para cálculo de comissão e classificação de oportunidades de alto valor.
+            \item \textbf{Interface e análise:} Lightning Apps, Quick Actions, página Visualforce para voucher, In-App Guidance, relatórios e dashboard comercial, com documentação de cada etapa.
+        \end{itemize}
+
+    \cventry{EduGestor CRM}{Projeto em equipe}{Lead, Objeto Customizado, Page Layout, Scrum}{2026}
+        \begin{itemize}
+            \item Requisitos via Planning Poker (épicos, histórias de usuário, backlog); configuração de Lead e objeto customizado com Page Layout.
+        \end{itemize}
+
+    \cventry{Automação de Processos em CRM}{Residência PUC-Rio}{Flow Builder}{2026}
+        \begin{itemize}
+            \item Projetos práticos de automação low-code com Record-Triggered Flows e Screen Flows.
+        \end{itemize}
+
+    \cventry{Desafio Agentforce Builder}{Trailhead}{Agentforce, Agent Builder}{2026}
+        \begin{itemize}
+            \item Configuração e depuração de agente de IA, corrigindo erros de validação na definição de tipos de dados das ações.
+        \end{itemize}
+
+% --- EXPERIÊNCIA ---
+\section{Experiência}
+
+    \cventry{Ilha Service Tecnologia}{Remoto}{Suporte Técnico}{2021 -- 2026}
+        \begin{itemize}
+            \item Atendimento remoto a incidentes de sistemas e integrações: análise de logs, diagnóstico e identificação de causa raiz dentro do SLA; documentação técnica e apoio à implantação de integrações com Desenvolvimento e Infraestrutura.
+            \item Contrato de suporte à Defesa Civil de Santa Catarina (chamados críticos de sistema, SLA de 4 h).
+        \end{itemize}
+
+    \cventry{Labs Brasil}{Remoto}{Desenvolvedor Backend (Estágio)}{03/2026 -- 08/2026}
+        \begin{itemize}
+            \item Desenvolvimento de APIs REST com Java e Spring Boot, autenticação JWT, Spring Data JPA/PostgreSQL, migrations com Flyway, documentação com Swagger, Docker e Git.
+        \end{itemize}
+
+% --- HABILIDADES ---
+\section{Habilidades}
+    \begin{itemize}
+        \item \textbf{Salesforce Admin:} objetos e campos customizados, relacionamentos, Profiles, Permission Sets, Roles, Sharing Rules, relatórios e dashboards, Lightning App Builder, Quick Actions; Sales Cloud (Lead, Opportunity) e Service Cloud (Case) em projetos
+        % Se você já configurou Validation Rules, Record Types ou Page Layouts, inclua aqui (a vaga pede).
+        \item \textbf{Automação:} Flow Builder (Record-Triggered, Scheduled e Screen Flow)
+        \item \textbf{Salesforce Dev:} Apex (classes, triggers), SOQL, LWC, Visualforce
+        \item \textbf{Linguagens e integrações:} Java, Kotlin, JavaScript, SQL; APIs REST, JSON, OAuth, JWT
+        \item \textbf{DevOps \& Ferramentas:} Git, GitHub, GitHub Actions (CI/CD), Docker, Excel avançado, Power BI
+        \item \textbf{Metodologias:} Scrum, Kanban, levantamento de requisitos, histórias de usuário, documentação técnica e funcional
+        \item \textbf{Idiomas:} Português (nativo), Inglês (intermediário -- B2)
+    \end{itemize}
+
+% --- EDUCAÇÃO ---
+\section{Formação}
+
+    \cventry{LEEO Academy}{Online}{Curso de Salesforce}{02/11/2026 -- 27/11/2026}
+    \cventry{Instituto Ecoa PUC-Rio}{Online}{Residência Tecnológica em CRM Low-Code -- 244 h}{08/2026 -- 10/2026}
+    \cventry{Serratec -- Petrópolis}{Brasil}{Residência Full Stack -- 790 h}{08/2025 -- 12/2025}
+    \cventry{FAETERJ -- Petrópolis}{Brasil}{Superior em Tecnologia da Informação}{02/2022 -- 07/2024}
+
+\end{document}
